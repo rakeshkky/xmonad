@@ -9,6 +9,7 @@ import           XMonad.Actions.CycleWS       (nextScreen, swapNextScreen)
 import           XMonad.Config.Desktop
 -- Hooks
 import           XMonad.Hooks.DynamicLog
+import           XMonad.Hooks.EwmhDesktops    (ewmhFullscreen)
 import           XMonad.Hooks.ManageDocks
 import           XMonad.Hooks.ManageHelpers
 import           XMonad.Hooks.SetWMName
@@ -307,7 +308,10 @@ myStartupHook = setDefaultCursor xC_left_ptr >> setWMName "LG3D"
 --
 main = do
   xmproc <- spawnPipe "xmobar -x 1 /home/rakesh/Desktop/xmonad/xmobar/config.hs"
+  -- ewmhFullscreen lets apps (e.g. Firefox/YouTube) enter and leave
+  -- fullscreen at runtime via _NET_WM_STATE_FULLSCREEN requests.
   xmonad
+    $ ewmhFullscreen
     $ defaults { logHook = dynamicLogWithPP
                    $ xmobarPP { ppOutput = hPutStrLn xmproc
                               , ppTitle =
